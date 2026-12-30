@@ -2,7 +2,7 @@
 
 Snowboard butter tricks, taken apart in 3D. A gift for Davy, from Jérémy.
 
-- 13 tricks in four levels, each split into steps and body parts, with classic mistakes shown in 3D.
+- 13 butters and 7 air tricks (ollie, then frontside and backside 180, 360, 540), each split into steps and body parts, with classic mistakes shown in 3D.
 - Regular and goofy, four camera angles, slow motion.
 - Progress stays on the phone. The battle works by sharing a link.
 - Works offline once opened. No server, no account, no tracking.

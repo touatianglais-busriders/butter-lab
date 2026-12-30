@@ -103,7 +103,7 @@ export class Viewer {
   }
   draw() {
     if (!this.clip || !this.fig) return; const t = Math.min(this.time, this.loop ? this.loop[1] : this.clip.len), J = this.J = this.clip.at(t); this.fig.apply(J); this.tex.offset.y = -((t * (this.tr.v ?? 1.6)) / 1.55) % 1; this.onframe?.(J.o, t);
-    const a = this.yaw * Math.PI / 180, sx = this.goofy ? -1 : 1, dir = V(Math.sin(a) * Math.cos(this.pitch) * sx, Math.sin(this.pitch), Math.cos(a) * Math.cos(this.pitch)), c = V(0, .74, 0), k = Math.tan(this.cam.fov * Math.PI / 360), hh = .93 + .2 * Math.sin(this.pitch), d = Math.max(hh / k, 1.08 / (k * this.cam.aspect)) + .3;
+    const a = this.yaw * Math.PI / 180, sx = this.goofy ? -1 : 1, dir = V(Math.sin(a) * Math.cos(this.pitch) * sx, Math.sin(this.pitch), Math.cos(a) * Math.cos(this.pitch)), up = (this.tr.up || 0) * 1.6, c = V(0, .74 + up * .5, 0), k = Math.tan(this.cam.fov * Math.PI / 360), hh = .93 + up * .5 + .2 * Math.sin(this.pitch), d = Math.max(hh / k, 1.08 / (k * this.cam.aspect)) + .3;
     this.cam.position.copy(c).addScaledVector(dir, d); this.cam.lookAt(c); this.r.render(this.s, this.cam);
   }
 }

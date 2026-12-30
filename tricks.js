@@ -1,14 +1,25 @@
-// The 13 tricks. k: keys [time, changed channels]. ph: phases [from, to, name, body map]. bad: classic mistakes, shown in 3D.
+// Butters first, then the Air pack. Never reorder: battle links store progress by position.
+// k: keys [time, changed channels]. ph: phases [from, to, name, body map]. bad: classic mistakes, shown in 3D.
 // Technique cross-checked with Snowboard Addiction, Burton and REI tutorials (links in `see`).
 const SA = 'https://snowboardaddiction.com/blogs/', YT = 'https://www.youtube.com/watch?v=';
 export const LEVELS = [
   { n: 'Soft', d: 'Straight from the fridge door. Presses and flat spins.' },
   { n: 'Salted', d: 'First 180s. You will ride away switch, so be ready.' },
   { n: 'Browned', d: 'Full spins on one tip, and your hands on the snow.' },
-  { n: 'Beurre Noir', d: 'Combos and the big nose roll. Bring a camera.' }
+  { n: 'Beurre Noir', d: 'Combos and the big nose roll. Bring a camera.' },
+  { n: 'Popped', d: 'Off the snow, straight, and back again.' },
+  { n: 'Half Whipped', d: 'The two 180s. Everything bigger is built on these.' },
+  { n: 'Whipped', d: 'Full turns. A small jump or a side hit helps.' },
+  { n: 'Soufflé', d: 'One and a half. It rises, or it does not.' }
 ];
 const down = { look: 90 }, T1 = { fh: [.45, -.2, .12], bh: [-.45, -.2, .12] };
 const tail = { ph: -13, hz: -.27, hy: .85, w: 6, fb: 10, sb: -3 }, nose = { ph: 13, hz: .27, hy: .85, w: 94, fb: 10, sb: 3 };
+// Spins share one skeleton: set-up edge, wind, pop, turn, landing. sg: 1 frontside, -1 backside.
+const spin = (sg, deg, h, at, looks, end) => { const t0 = 2.1, y = u => sg * deg * u; return [[0, 'ride'], [.8, { edge: 5 * sg, hy: .79, look: 84 }], [1.7, { edge: -6 * sg, hy: .7, sh: 8 - sg * (24 + deg / 20), hip: 8 - sg * 10, look: 80, w: 45, fh: [.4, -.2, .2], bh: [-.44, -.22, .02] }],
+  [t0, { yaw: y(.05), edge: -3 * sg, air: .05, ph: -7, hz: -.1, hy: .9, sh: 8 + sg * 38, hip: 8 + sg * 16, w: 20, look: looks[0], fh: [.5, -.1, .06], bh: [-.5, -.1, .06] }],
+  [t0 + at * .3, { yaw: y(.33), edge: 0, air: h * .85, ph: 0, hz: 0, hy: .62, sh: 8 + sg * 30, hip: 8 + sg * 12, w: 50, look: looks[1], fh: [.36, -.34, .16], bh: [-.36, -.34, .12] }], [t0 + at * .5, { yaw: y(.55), air: h, hy: .58, look: looks[2] }],
+  [t0 + at * .75, { yaw: y(.82), air: h * .7, hy: .66, sh: 8 + sg * 14, hip: 8 + sg * 6, look: looks[3] }], [t0 + at, { yaw: y(1), air: 0, hy: .7, sh: 8 - sg * 14, hip: 8 - sg * 6, look: looks[4], edge: 3, fh: [.46, -.22, .14], bh: [-.46, -.22, .14] }], [t0 + at + .6, { hy: .82, sh: 4, hip: 4, look: looks[5], edge: 1 }], ...end(t0 + at)]; };
+const toRide = t => [[t + 1.3, 'ride'], [t + 1.9, 'ride']], toSwitch = t => [[t + 1.3, { look: -84, sh: -4, hip: -2, hy: .84, edge: 0 }], [t + 1.9, { hy: .85 }]];
 export const TRICKS = [
   { id: 'standing-press', n: 'Standing Press', lv: 0, v: 0, one: 'The one position every butter is built on.', len: 'Flat ground, strapped in, not moving.',
     k: [[0, 'ride'], [.9, { ...T1 }], [2, { ...tail, ...T1 }], [3.4, {}], [4.6, { ph: 0, hz: 0, hy: .84, w: 50, sb: 0 }], [5.8, { ...nose, ...T1 }], [7.2, {}], [8.4, 'ride'], [9, 'ride']],
@@ -131,7 +142,77 @@ export const TRICKS = [
       [1.35, 2.4, 'High press, all the way round', { 'back leg': 'Tucks high. The tail drifts well off the snow.', 'front leg': 'Tall and strong, the axle.', hips: 'Over the nose for the full turn.', head: 'Whips past 180.', w: 'All front foot. Heel edge, then toe after 180. The nose keeps touching.' }],
       [2.4, 5, 'Come down blind', { head: 'Look back up the hill. It stops the spin.', shoulders: 'Turn against the spin to kill it.', hips: 'To centre.', legs: 'Absorb.', w: 'Even, on a clean, flat base.' }]],
     bad: [{ n: 'Only getting to 270', fix: 'Not enough wind-up. The power comes from the shoulders before the roll, not from the feet during it.', add: { yaw: -80, sh: -20 }, env: 'late' }, { n: 'Tail comes down early', fix: 'Hips left the nose. Stay tall over the front foot until you see uphill.', mul: { ph: .15, hz: .2 }, env: 'late' }],
-    drill: 'Jump 360s on flat snow, no press. When they are round, let the nose keep touching.', lift: 'Wind, throw, tall over the nose, look uphill. Breathe at some point.', hp: 'If this works the first time, nobody was filming. That is not a joke, it is a law.', see: YT + 'BUmMFiY5ri4' }
+    drill: 'Jump 360s on flat snow, no press. When they are round, let the nose keep touching.', lift: 'Wind, throw, tall over the nose, look uphill. Breathe at some point.', hp: 'If this works the first time, nobody was filming. That is not a joke, it is a law.', see: YT + 'BUmMFiY5ri4' },
+  { id: 'ollie', n: 'Ollie', lv: 4, air: 1, up: .1, v: 2.6, one: 'Load the tail, jump off it. Every spin starts here.', len: 'Mellow slope, slow, base flat.',
+    k: [[0, 'ride'], [.9, { ...down, hy: .72, w: 50 }], [1.4, { ph: -11, hz: -.24, hy: .8, w: 8, fb: 10, sb: -3, ...T1 }], [1.7, { air: .05, ph: -13, hz: -.2, hy: .93, w: 4 }], [2, { air: .34, ph: 0, hz: 0, hy: .58, w: 50, sb: 0, fh: [.42, -.3, .16], bh: [-.42, -.3, .16] }], [2.25, { air: .28, hy: .62 }], [2.6, { air: 0, hy: .7, ...T1 }], [3.2, { hy: .84 }], [4, 'ride']],
+    ph: [
+      [0, .9, 'Get low', { legs: 'Bend ankles and knees. This is all the spring you will have.', head: 'Ahead, not at the board.', shoulders: 'Level, in line with the board.', w: 'Even, base flat.' }],
+      [.9, 1.4, 'Load the tail', { hips: 'Slide them back over the back foot, as in a tail press.', 'front leg': 'Pulls up. The nose leaves first.', 'back leg': 'Bent and loaded. The tail bends under it.', w: 'Nearly all on the back foot.' }],
+      [1.4, 1.7, 'Pop', { 'back leg': 'Pushes hard off the tail. This is the jump.', arms: 'Rise with you, no higher than the shoulders.', hips: 'Go up, not back.', w: 'Leaves through the tail.' }],
+      [1.7, 2.25, 'Level out', { legs: 'Knees come up to you. Do not bend down to them.', 'back leg': 'Tucks, so the tail comes up to the same height.', head: 'Finds the landing.', w: 'None. Enjoy it.' }],
+      [2.25, 4, 'Both feet down', { legs: 'Reach for the snow, then absorb.', hips: 'Over the middle of the board.', w: 'Even, base flat, both feet at once.' }]],
+    bad: [{ n: 'Jumping off both feet', fix: 'The tail never bends, so it gives nothing back. Get the hips over the back foot first, then jump.', mul: { ph: .1, hz: .1, air: .4 } }, { n: 'Legs stay straight', fix: 'You jumped, the board did not. Bring the knees up to your chest.', add: { hy: .2 }, mul: { air: .5 }, env: 'fly' }],
+    drill: 'Stand on the back foot, front knee up, jump off that one leg, land on two. Ten times.', lift: 'Low, back, pop, knees. The nose goes first and the tail does the work.', hp: 'Welcome to the upper floor. The laboratory accepts no liability for ceilings.', see: 'https://snowboardaddiction.com/blogs/news/how-to-ollie' },
+  { id: 'fs180', n: 'Frontside 180', lv: 5, air: 1, up: .1, v: 2.6, one: 'Chest opens to the valley. You see everything.', len: 'Mellow slope or a small roller. Ollies first.', sw: 1,
+    k: spin(1, 180, .32, .8, [70, 30, -10, -55, -84, -84], toSwitch),
+    ph: [
+      [0, .8, 'Quiet run-in', { legs: 'Soft and low.', head: 'On the take-off.', shoulders: 'In line with the board.', w: 'Light toe edge, almost flat.' }],
+      [.8, 1.7, 'Heels, and wind', { shoulders: 'Turn them a little against the spin, front hand across the board.', hips: 'Drop, a touch over the heels.', legs: 'Fully loaded.', w: 'Rolls onto the heel edge, gently. Too much edge and you slide.' }],
+      [1.7, 2.1, 'Pop, then open', { shoulders: 'Unwind towards the valley as you leave the snow, not before.', arms: 'Front hand leads. The back arm follows, or it blocks you.', 'back leg': 'Pops off the tail.', w: 'Leaves off the heel edge.' }],
+      [2.1, 2.7, 'Ride it round', { legs: 'Knees up. The feet follow the shoulders.', head: 'Eyes stay on the landing the whole way.', hips: 'Stay stacked over the board.', w: 'None.' }],
+      [2.7, 4.8, 'Land switch', { head: 'Over your new front shoulder.', shoulders: 'Stop them level with the board, or you keep turning.', legs: 'Both feet at once, then absorb.', w: 'Even, a hint of toe edge.' }]],
+    bad: [{ n: 'Stopping short', fix: 'The board lands at 120 and you scrub the rest. Let the back arm come round and keep the knees up a moment longer.', add: { yaw: -58, sh: -26 }, env: 'post' }, { n: 'Spinning on the snow', fix: 'If the board turns before the pop, the edge washes out and so does the jump. Pop first, turn second.', add: { yaw: 45 }, mul: { air: .4 }, env: 'pre' }],
+    drill: 'Traverse on the heel edge and hop 180s, landing on the toes. Do it both ways across the slope.', lift: 'Heels, wind, pop, open. In that order. The pop comes before the turn.', hp: 'A half turn, viewed throughout. It is the only spin with a window seat.', see: SA + 'training-education/16927500-the-ultimate-guide-to-frontside-180s-on-a-snowboard' },
+  { id: 'bs180', n: 'Backside 180', lv: 5, air: 1, up: .1, v: 2.6, one: 'Back to the valley. Land without looking.', len: 'Mellow slope or a small roller. Frontside first.', sw: 1,
+    k: spin(-1, 180, .32, .8, [78, 74, 80, 86, 88, 80], toSwitch),
+    ph: [
+      [0, .8, 'Quiet run-in', { legs: 'Soft and low.', head: 'On the take-off.', w: 'Light heel edge, almost flat.' }],
+      [.8, 1.7, 'Toes, and wind', { shoulders: 'Open them slightly, against the spin.', hips: 'Drop, over the toes.', legs: 'Shins into the boots.', w: 'Rolls onto the toe edge. It gives you half the spin for free.' }],
+      [1.7, 2.1, 'Pop, then close', { shoulders: 'Front shoulder closes across the board as you leave.', arms: 'Quiet. Small arms look better and spin just as well.', 'back leg': 'Pops off the tail.', w: 'Leaves off the toe edge.' }],
+      [2.1, 2.7, 'Float', { head: 'Eyes on the take-off spot. Leave them there.', legs: 'Knees up, feet come round underneath.', w: 'None.' }],
+      [2.7, 4.8, 'Land blind', { head: 'Still looking back uphill. This is the brake.', shoulders: 'Level with the board.', legs: 'Soft, both feet at once.', w: 'Even, with pressure on the toes. Then turn the head and ride switch.' }]],
+    bad: [{ n: 'Looking for the landing', fix: 'The head keeps turning, so the board does too, and you revert. Eyes uphill until it is quiet.', add: { look: -120, sh: -34, yaw: -50 }, env: 'post' }, { n: 'Landing on the heels', fix: 'The heel edge is downhill here. Keep your weight over the toes.', add: { edge: -15, fb: -14 }, env: 'post' }],
+    drill: 'Hop them on carpet and freeze, eyes on a mark on the wall behind you.', lift: 'Toes, pop, look at where you left from. Do not go looking for the landing. It will find you.', hp: 'The landing exists whether or not you look at it. This is physics, and also philosophy.', see: SA + 'news/your-first-backside-180s-on-a-snowboard' },
+  { id: 'fs360', n: 'Frontside 360', lv: 6, air: 1, up: .2, v: 3, one: 'All the way round, finished blind.', len: 'A small jump or a side hit. Clean frontside 180s.',
+    k: spin(1, 360, .46, 1.05, [70, -20, -80, -62, -78, -60], toRide),
+    ph: [
+      [0, .8, 'Set-up carve', { legs: 'Low, smooth turn on the toes.', head: 'On the take-off.', w: 'Toe edge.' }],
+      [.8, 1.7, 'Heels, bigger wind', { shoulders: 'Further back than for the 180.', arms: 'Both travel with the shoulders.', legs: 'As compact as you will be all day.', w: 'Rolls onto the heel edge. Straight line, no hard carve.' }],
+      [1.7, 2.1, 'Pop, then throw', { 'back leg': 'Pop first. Height buys you time.', shoulders: 'Release the whole wind-up, level. Tip them and you tip over.', head: 'Leads the turn.', w: 'Leaves off the heel edge.' }],
+      [2.1, 2.9, 'Stay small', { legs: 'Knees up and held. Compact spins faster.', arms: 'Closer in.', head: 'Past the valley at 180, then back towards the hill.', w: 'None.' }],
+      [2.9, 5.05, 'Blind, then home', { head: 'Look at the snow under you or back uphill. Not down the hill yet.', shoulders: 'Slow down and line up with the board.', legs: 'Reach, then absorb.', w: 'Even, light toe edge to stop the spin.' }]],
+    bad: [{ n: 'Running out at 270', fix: 'Too little pop, or the shoulders stopped. Pop harder and keep the knees up until the board is round.', add: { yaw: -85, sh: -24 }, env: 'post' }, { n: 'Opening up in the air', fix: 'Long legs, slow spin. Stay tucked until you reach for the snow.', add: { hy: .22, yaw: -40 }, env: 'fly' }],
+    drill: 'From a heel-side traverse, hop a frontside 270 and ride away on the toes. That is most of a 360.', lift: 'Same as the 180 until the lip. Then more wind, more pop, smaller body.', hp: 'After one full turn you are precisely where you started, only prouder.', see: SA + 'training-education/your-first-frontside-360s-on-a-snowboard' },
+  { id: 'bs360', n: 'Backside 360', lv: 6, air: 1, up: .2, v: 3, one: 'Blind first, then the landing appears.', len: 'A small jump or a side hit. Clean backside 180s.',
+    k: spin(-1, 360, .46, 1.05, [40, -50, -72, 0, 76, 82], toRide),
+    ph: [
+      [0, .8, 'Set-up carve', { legs: 'Low, smooth turn on the heels.', head: 'On the take-off.', w: 'Heel edge.' }],
+      [.8, 1.7, 'Toes, bigger wind', { shoulders: 'Open against the spin.', hips: 'Over the toes, not hanging off them.', legs: 'Fully loaded.', w: 'Rolls onto the toe edge.' }],
+      [1.7, 2.1, 'Pop, then throw', { 'back leg': 'Pop first.', shoulders: 'Front shoulder closes and keeps going. Level.', head: 'Turns with it, over the back shoulder.', w: 'Leaves off the toe edge.' }],
+      [2.1, 2.9, 'Look round early', { head: 'Leads. By about 270 you can see the landing.', legs: 'Knees up and held.', arms: 'Close in.', w: 'None.' }],
+      [2.9, 5.05, 'Stomp it', { head: 'Locked on the landing.', shoulders: 'Stop in line with the board.', legs: 'Reach, both feet, absorb.', w: 'Even, light on the toes.' }]],
+    bad: [{ n: 'Head stuck at 180', fix: 'You land a backside 180 and a bit. The head has to keep leading, over the back shoulder.', add: { yaw: 90, look: 60, sh: 20 }, env: 'post' }, { n: 'Dropping the front shoulder', fix: 'Now you are off axis, which is a different trick with a different insurance policy. Shoulders level.', add: { sb: 30, fb: 24 }, env: 'fly' }],
+    drill: 'Carpet: jump a 360 and call out loud when you can see the finish. It should be well before you land.', lift: 'Toes, wind, pop, head round. Find the landing, then put the board on it.', hp: 'For half of it you see nothing. For the other half you see exactly what you have done.', see: 'https://snowboardaddiction.com/blogs/spins/your-first-backside-360s' },
+  { id: 'fs540', n: 'Frontside 540', lv: 7, air: 1, up: .3, v: 3.4, one: 'A 360 that sees its landing, switch.', len: 'A proper jump you know well. Solid frontside 360s.', sw: 1,
+    k: spin(1, 540, .6, 1.35, [70, -78, 70, 0, -80, -84], toSwitch),
+    ph: [
+      [0, .8, 'Set-up carve', { legs: 'Low toe-side turn, speed you trust.', head: 'On the lip.', w: 'Toe edge.' }],
+      [.8, 1.7, 'Heels, full wind', { shoulders: 'All the way back.', arms: 'Long, ready to sweep round.', legs: 'Loaded, a little more on the back foot.', w: 'Rolls onto the heel edge.' }],
+      [1.7, 2.1, 'Pop and commit', { 'back leg': 'Full pop. Do not trade height for spin.', shoulders: 'Throw level, and do not stop at 360.', head: 'Goes first.', w: 'Leaves off the heel edge.' }],
+      [2.1, 3.1, 'Tuck and count', { legs: 'Tight. A grab helps you stay there.', head: 'Whips round after 180, then finds the landing after 360.', arms: 'In.', w: 'None.' }],
+      [3.1, 5.35, 'Open, land switch', { head: 'On the landing, over the new front shoulder.', shoulders: 'Follow through, then stop with the board.', legs: 'New front leg stays high until the end. Then both feet.', w: 'Even.' }]],
+    bad: [{ n: 'Bailing out at 360', fix: 'You saw the hill and stopped. Keep the shoulders moving: the landing you want is half a turn later, and in full view.', add: { yaw: -150, sh: -30 }, env: 'post' }, { n: 'Throwing before the lip', fix: 'You trade pop for spin and get neither. Leave the snow, then turn.', add: { yaw: 50 }, mul: { air: .45 }, env: 'pre' }],
+    drill: 'Trampoline or carpet: 360, stop. 180, stop. Then take out the stop.', lift: 'It is a 360 with a frontside 180 on the end. You know both halves.', hp: 'Five hundred and forty degrees. For reference, butter burns at one hundred and fifty.', see: SA + 'jumping/how-to-frontside-540' },
+  { id: 'bs540', n: 'Backside 540', lv: 7, air: 1, up: .3, v: 3.4, one: 'See it, let it go, land blind.', len: 'A proper jump you know well. Solid backside 180s and 360s.', sw: 1,
+    k: spin(-1, 540, .6, 1.35, [40, -76, 10, 84, 88, 80], toSwitch),
+    ph: [
+      [0, .8, 'Set-up carve', { legs: 'Low heel-side turn, speed you trust.', head: 'On the lip.', w: 'Heel edge.' }],
+      [.8, 1.7, 'Toes, full wind', { shoulders: 'Open, all the way.', hips: 'Over the toes.', legs: 'Loaded.', w: 'Rolls onto the toe edge as you ride up the lip.' }],
+      [1.7, 2.1, 'Pop and commit', { 'back leg': 'Full pop off the toes.', shoulders: 'Front shoulder closes hard, but level.', head: 'Goes first, over the back shoulder.', w: 'Leaves off the toe edge.' }],
+      [2.1, 3.1, 'See it, let it go', { head: 'Spot the landing at about 270, same as the 360. Then leave it behind.', legs: 'Tight.', arms: 'In.', w: 'None.' }],
+      [3.1, 5.35, 'Finish like a 180', { head: 'Eyes uphill, exactly like a backside 180.', shoulders: 'Line up with the board.', legs: 'Reach, both feet, absorb.', w: 'Even, pressure on the toes. Then turn the head and ride switch.' }]],
+    bad: [{ n: 'Staring at the first landing', fix: 'You spotted it at 270 and stayed there, so the spin dies at 360. Look, then let the head go on.', add: { yaw: 150, sh: 30 }, env: 'post' }, { n: 'Reverting', fix: 'Peeking downhill as you touch. Toes, eyes uphill, one full second.', add: { look: -120, sh: -30, yaw: -50 }, env: 'post' }],
+    drill: 'Do a perfect backside 180, five times running. The last third of this trick is that one.', lift: 'Backside 360, then a backside 180 you already own. Look, let go, land blind.', hp: 'I am told it is wonderful up there. I remain at my desk, near the ice packs.', see: SA + 'latest-news/how-to-backside-540' }
 ];
 export const BY = Object.fromEntries(TRICKS.map(t => [t.id, t]));
 // When a mistake shows up in the clip.
@@ -144,6 +225,7 @@ export function env(t, name) {
   if (name === 'late') { const m = p.find(q => /Second|High/.test(q[2])) || mv; return x => sm(m[0], (m[0] + m[1]) / 2, x) * (1 - sm(end[1] - .3, end[1], x) * 0); }
   if (name === 'early') return x => sm(p[1][0], p[1][0] + .5, x) * (1 - sm(p[1][1] - .2, p[1][1] + .1, x));
   if (name === 'hands') return x => sm(p[1][0] + .4, p[2][0], x) * (1 - sm(p[2][1], p[2][1] + .7, x));
+  if (name === 'fly') { const [a, b] = p[3]; return x => sm(a - .1, a + .25, x) * (1 - sm(b, b + .35, x)); }
   if (name === 'press') return x => sm(p[1][0] - .2, p[2][0], x) * (1 - sm(p[2][1], p[2][1] + .3, x));
   return null;
 }
